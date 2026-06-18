@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* Visible keyboard focus everywhere, instead of relying on default outlines */
+  :focus-visible {
+    outline: 2px solid theme('colors.volt');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  /* Subtle dotted circuit-grid texture used on dark sections */
+  .bg-circuit {
+    background-image: radial-gradient(circle at 1px 1px, rgba(47, 230, 184, 0.16) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* Hexagonal "node" badge used in the learning-path / spec sheet motif */
+  .hex-node {
+    clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+  }
+
+  /* Respect reduced-motion preference site-wide */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
